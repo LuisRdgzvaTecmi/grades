@@ -1,0 +1,33 @@
+{% extends "grades/base.html" %}
+{% block title %}Delete {{ subject.name }}{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-4">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{% url 'subject_list' %}">Subjects</a></li>
+    <li class="breadcrumb-item active">Delete</li>
+  </ol>
+</nav>
+
+<div class="row justify-content-center">
+  <div class="col-lg-5">
+    <div class="card card-glass">
+      <div class="card-body p-4 text-center">
+        <i class="bi bi-exclamation-triangle-fill d-block mb-3" style="font-size:2.5rem;color:var(--danger)"></i>
+        <h4 class="mb-3 text-white">Delete Subject</h4>
+        <p class="text-white">Are you sure you want to delete <strong class="text-white">{{ subject.name }}</strong>?</p>
+        <p style="color:#d1d5db" class="small">This will also delete all {{ subject.activities.count }} associated activit{{ subject.activities.count|pluralize:"y,ies" }}.</p>
+        <form method="post" class="mt-4">
+          {% csrf_token %}
+          <div class="d-flex justify-content-center gap-2">
+            <button type="submit" class="btn btn-danger">
+              <i class="bi bi-trash me-1"></i>Delete
+            </button>
+            <a href="{% url 'subject_list' %}" class="btn btn-outline-light-custom">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

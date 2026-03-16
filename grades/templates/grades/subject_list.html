@@ -1,0 +1,53 @@
+{% extends "grades/base.html" %}
+{% block title %}Subjects{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="mb-0" style="font-weight:700;">
+    <i class="bi bi-book me-2" style="color:var(--accent)"></i>Subjects
+  </h1>
+  <a href="{% url 'subject_create' %}" class="btn btn-accent px-4 py-2" style="font-size: 1.1rem;">
+    <i class="bi bi-plus-lg me-2" style="font-size: 1.4rem;"></i>Create Subject
+  </a>
+</div>
+
+{% if subjects %}
+  <div class="row g-4">
+    {% for subject in subjects %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card card-glass h-100">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title mb-1 text-white" style="font-weight:600;">{{ subject.name }}</h5>
+            {% if subject.description %}
+              <p class="small mb-3" style="color:#d1d5db">{{ subject.description|truncatewords:20 }}</p>
+            {% endif %}
+            <p class="small mb-3" style="color:var(--text-muted)">
+              <i class="bi bi-clipboard-data me-1"></i>{{ subject.activities.count }} activit{{ subject.activities.count|pluralize:"y,ies" }}
+            </p>
+            <div class="mt-auto d-flex gap-2">
+              <a href="{% url 'subject_detail' subject.pk %}" class="btn btn-accent btn-sm flex-fill">
+                <i class="bi bi-eye me-1"></i>View
+              </a>
+              <a href="{% url 'subject_update' subject.pk %}" class="btn-action-icon text-primary" title="Edit">
+                <i class="bi bi-pencil"></i>
+              </a>
+              <a href="{% url 'subject_delete' subject.pk %}" class="btn-action-icon text-danger" title="Delete">
+                <i class="bi bi-trash"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-state card-glass p-5">
+    <i class="bi bi-journal-x d-block mb-3"></i>
+    <h4 class="text-white">No subjects yet</h4>
+    <p style="color:#d1d5db">Create your first subject to start tracking grades.</p>
+    <a href="{% url 'subject_create' %}" class="btn btn-accent mt-2 px-4 py-2" style="font-size: 1.1rem;">
+      <i class="bi bi-plus-lg me-2" style="font-size: 1.4rem;"></i>Create Subject
+    </a>
+  </div>
+{% endif %}
+{% endblock %}
